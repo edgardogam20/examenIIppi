@@ -1,0 +1,87 @@
+﻿@using System.Collections.Generic
+@using examenIIppi.Models
+@model IEnumerable<Vehiculo>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = ViewData["TituloPagina"] ?? "Inventario";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="h4 fw-bold text-dark mb-0">@ViewData["TituloPagina"]</h2>
+        <small class="text-muted">@ViewBag.Subtitulo</small>
+    </div>
+    <a asp-controller="Vehiculo" asp-action="Crear" class="btn btn-primary btn-sm">
+        + Nuevo Vehículo
+    </a>
+</div>
+
+@if (TempData["MensajeExito"] != null)
+{
+    <div class="alert alert-success py-2 small mb-3">
+        @TempData["MensajeExito"]
+    </div>
+}
+
+<div class="card-simple p-3">
+    <div class="table-responsive">
+        <table id="tablaInventario" class="table table-hover align-middle w-100 mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Imagen</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th>Tipo</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null)
+                {
+                    @foreach (var v in Model)
+                    {
+                        <tr>
+                            <td>#@v.Id</td>
+                            <td>
+                                <img src="@v.FotografiaUrl" alt="@v.Marca @v.Modelo" class="rounded" style="width: 50px; height: 35px; object-fit: cover;" />
+                            </td>
+                            <td>@v.Marca</td>
+                            <td>@v.Modelo</td>
+                            <td>@v.Anio</td>
+                            <td><span class="badge bg-light text-dark border">@v.TipoVehiculo</span></td>
+                            <td class="fw-bold">@v.Precio.ToString("C")</td>
+                            <td>
+                                @if (v.Disponible)
+                                {
+                                    <span class="badge bg-success">Disponible</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Agotado</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#tablaInventario').DataTable({
+                "language": {
+                    "url": "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json"
+                },
+                "pageLength": 5,
+                "lengthMenu": [5, 10, 25]
+            });
+        });
+    </script>
+}

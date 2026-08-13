@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Autos Tecnológicos</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+
+    <style>
+        body {
+            background-color: #f9fa11; /* Si prefieres blanco puro usa #ffffff, aquí pongo un gris casi imperceptible */
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar-simple {
+            background-color: #ffffff;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .card-simple {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-light navbar-simple py-2 mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-dark" asp-controller="Vehiculo" asp-action="Index">
+                Autos Tecnológicos
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-dark" asp-controller="Vehiculo" asp-action="Index">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" asp-controller="Vehiculo" asp-action="Inventario">Inventario</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" asp-controller="Vehiculo" asp-action="Galeria">Catálogo</a></li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-primary btn-sm mt-1 mt-lg-0" asp-controller="Vehiculo" asp-action="Crear">
+                            + Nuevo Vehículo
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main" class="container flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="text-center py-3 border-top mt-5 text-muted small">
+        <div class="container">
+            &copy; 2026 - Autos Tecnológicos
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,83 @@
+﻿@using examenIIppi.Models
+@model Vehiculo
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Nuevo Vehículo";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card-simple p-4">
+            <h2 class="h4 fw-bold mb-4 border-bottom pb-2">Registrar Nuevo Vehículo</h2>
+
+            @if (ViewData["MensajeError"] != null)
+            {
+                <div class="alert alert-danger py-2 small">@ViewData["MensajeError"]</div>
+            }
+
+            <form asp-controller="Vehiculo" asp-action="Crear" method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Marca" class="form-label small fw-bold">Marca</label>
+                        <input asp-for="Marca" class="form-control form-control-sm" />
+                        <span asp-validation-for="Marca" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Modelo" class="form-label small fw-bold">Modelo</label>
+                        <input asp-for="Modelo" class="form-control form-control-sm" />
+                        <span asp-validation-for="Modelo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Anio" class="form-label small fw-bold">Año</label>
+                        <input asp-for="Anio" class="form-control form-control-sm" type="number" />
+                        <span asp-validation-for="Anio" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Precio" class="form-label small fw-bold">Precio ($)</label>
+                        <input asp-for="Precio" class="form-control form-control-sm" type="number" step="0.01" />
+                        <span asp-validation-for="Precio" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="TipoVehiculo" class="form-label small fw-bold">Tipo de Vehículo</label>
+                        <select asp-for="TipoVehiculo" class="form-select form-select-sm">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Sedán">Sedán</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Pick-up">Pick-up</option>
+                            <option value="Deportivo">Deportivo</option>
+                        </select>
+                        <span asp-validation-for="TipoVehiculo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="FotografiaUrl" class="form-label small fw-bold">URL Imagen</label>
+                        <input asp-for="FotografiaUrl" class="form-control form-control-sm" placeholder="https://..." />
+                        <span asp-validation-for="FotografiaUrl" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <div class="form-check">
+                            <input asp-for="Disponible" class="form-check-input" type="checkbox" id="chkDisponible" checked />
+                            <label class="form-check-label small" for="chkDisponible">Disponible para venta</label>
+                        </div>
+                    </div>
+
+                    <div class="col-12 text-end mt-4 pt-2 border-top">
+                        <a asp-action="Inventario" class="btn btn-light btn-sm me-1">Cancelar</a>
+                        <button type="submit" class="btn btn-primary btn-sm">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+}
