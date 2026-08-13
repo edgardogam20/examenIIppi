@@ -46,9 +46,9 @@ namespace examenIIppi.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            ViewBag.NombreEmpresa = "Autos Tecnológicos S.A.";
+            ViewBag.NombreEmpresa = "Autos Intibuca";
             ViewBag.Slogan = "Innovación, tecnología y seguridad sobre ruedas";
-            ViewData["AnioFundacion"] = 2015;
+            ViewData["AnioFundacion"] = 2026;
             ViewData["TotalInventario"] = _vehiculos.Count;
             ViewData["VehiculosDisponibles"] = _vehiculos.Count(v => v.Disponible);
 
@@ -61,7 +61,7 @@ namespace examenIIppi.Controllers
         {
             
             ViewData["TituloPagina"] = "Inventario General de Vehículos";
-            ViewBag.Subtitulo = "Gestión centralizada y control de disponibilidad de la flota";
+            ViewBag.Subtitulo = "Gestión centralizada y control de la flota";
 
           
             return View(_vehiculos);
